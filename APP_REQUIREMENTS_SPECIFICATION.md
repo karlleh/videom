@@ -56,13 +56,13 @@ Start this as an independent greenfield repository. Keep it mobile-only and choo
 
 5\. Select clips and:
 
-&#x20;  - split at the playhead;
+   - split at the playhead;
 
-&#x20;  - trim start/end;
+   - trim start/end;
 
-&#x20;  - drag/reposition;
+   - drag/reposition;
 
-&#x20;  - delete.
+   - delete.
 
 6\. Provide undo for timeline edits, with a practical maximum such as 100 states.
 
@@ -72,13 +72,13 @@ Start this as an independent greenfield repository. Keep it mobile-only and choo
 
 9\. Export H.264/AAC MP4 with:
 
-&#x20;  - progress;
+   - progress;
 
-&#x20;  - cancellation;
+   - cancellation;
 
-&#x20;  - source or 1080p maximum resolution policy;
+   - source or 1080p maximum resolution policy;
 
-&#x20;  - one conservative default quality preset.
+   - one conservative default quality preset.
 
 10\. Save output through a user-selected destination or MediaStore Downloads.
 
@@ -160,33 +160,33 @@ Use MVVM with a pure Kotlin editor core.
 
 app/
 
-&#x20; ui/
+  ui/
 
-&#x20;   editor/
+    editor/
 
-&#x20;   timeline/
+    timeline/
 
-&#x20;   player/
+    player/
 
-&#x20;   export/
+    export/
 
-&#x20; domain/
+  domain/
 
-&#x20;   model/
+    model/
 
-&#x20;   timeline/
+    timeline/
 
-&#x20;   export/
+    export/
 
-&#x20; data/
+  data/
 
-&#x20;   media/
+    media/
 
-&#x20;   project/
+    project/
 
-&#x20; platform/
+  platform/
 
-&#x20;   android/
+    android/
 
 media-android/
 
@@ -290,23 +290,23 @@ Use timeline time in microseconds for calculations. Convert to seconds only at U
 
 data class VideoSource(
 
-&#x20;   val id: SourceId,
+    val id: SourceId,
 
-&#x20;   val uri: Uri,
+    val uri: Uri,
 
-&#x20;   val displayName: String,
+    val displayName: String,
 
-&#x20;   val durationUs: Long,
+    val durationUs: Long,
 
-&#x20;   val width: Int,
+    val width: Int,
 
-&#x20;   val height: Int,
+    val height: Int,
 
-&#x20;   val frameRate: Double?,
+    val frameRate: Double?,
 
-&#x20;   val rotationDegrees: Int,
+    val rotationDegrees: Int,
 
-&#x20;   val hasAudio: Boolean,
+    val hasAudio: Boolean,
 
 )
 
@@ -314,13 +314,13 @@ data class VideoSource(
 
 data class AudioSource(
 
-&#x20;   val id: SourceId,
+    val id: SourceId,
 
-&#x20;   val uri: Uri,
+    val uri: Uri,
 
-&#x20;   val displayName: String,
+    val displayName: String,
 
-&#x20;   val durationUs: Long,
+    val durationUs: Long,
 
 )
 
@@ -328,15 +328,15 @@ data class AudioSource(
 
 data class VideoClip(
 
-&#x20;   val id: ClipId,
+    val id: ClipId,
 
-&#x20;   val sourceId: SourceId,
+    val sourceId: SourceId,
 
-&#x20;   val sourceStartUs: Long,
+    val sourceStartUs: Long,
 
-&#x20;   val sourceEndUs: Long,
+    val sourceEndUs: Long,
 
-&#x20;   val timelinePositionUs: Long,
+    val timelinePositionUs: Long,
 
 )
 
@@ -344,15 +344,15 @@ data class VideoClip(
 
 data class AudioClip(
 
-&#x20;   val id: ClipId,
+    val id: ClipId,
 
-&#x20;   val sourceId: SourceId,
+    val sourceId: SourceId,
 
-&#x20;   val sourceStartUs: Long,
+    val sourceStartUs: Long,
 
-&#x20;   val sourceEndUs: Long,
+    val sourceEndUs: Long,
 
-&#x20;   val timelinePositionUs: Long,
+    val timelinePositionUs: Long,
 
 )
 
@@ -360,19 +360,19 @@ data class AudioClip(
 
 data class EditorProject(
 
-&#x20;   val videoSources: List<VideoSource>,
+    val videoSources: List<VideoSource>,
 
-&#x20;   val audioSources: List<AudioSource>,
+    val audioSources: List<AudioSource>,
 
-&#x20;   val videoClips: List<VideoClip>,
+    val videoClips: List<VideoClip>,
 
-&#x20;   val audioClips: List<AudioClip>,
+    val audioClips: List<AudioClip>,
 
-&#x20;   val playbackSpeed: Double,
+    val playbackSpeed: Double,
 
-&#x20;   val muteEmbeddedVideoAudio: Boolean,
+    val muteEmbeddedVideoAudio: Boolean,
 
-&#x20;   val muteAddedAudio: Boolean,
+    val muteAddedAudio: Boolean,
 
 )
 
@@ -396,7 +396,7 @@ Android `Uri` may remain platform-specific unless the core module is deliberatel
 
 
 
-&#x20; `(sourceEndUs - sourceStartUs) / playbackSpeed`
+  `(sourceEndUs - sourceStartUs) / playbackSpeed`
 
 
 
@@ -406,7 +406,7 @@ Android `Uri` may remain platform-specific unless the core module is deliberatel
 
 
 
-&#x20; `sourceStartUs + (t - timelinePositionUs) \* playbackSpeed`
+  `sourceStartUs + (t - timelinePositionUs) \* playbackSpeed`
 
 
 
@@ -566,13 +566,13 @@ Create an export-plan boundary:
 
 EditorProject + ExportRequest
 
-&#x20; -> ExportPlan
+  -> ExportPlan
 
-&#x20; -> Android ExportEngine
+  -> Android ExportEngine
 
-&#x20; -> progress/cancel events
+  -> progress/cancel events
 
-&#x20; -> MediaStore/SAF output
+  -> MediaStore/SAF output
 
 ```
 
@@ -586,11 +586,11 @@ Suggested interfaces:
 
 interface ExportEngine {
 
-&#x20;   suspend fun probeCapabilities(): ExportCapabilities
+    suspend fun probeCapabilities(): ExportCapabilities
 
-&#x20;   fun export(request: ExportRequest, sink: ExportSink): Flow<ExportEvent>
+    fun export(request: ExportRequest, sink: ExportSink): Flow<ExportEvent>
 
-&#x20;   suspend fun cancel(jobId: ExportJobId)
+    suspend fun cancel(jobId: ExportJobId)
 
 }
 
@@ -598,13 +598,13 @@ interface ExportEngine {
 
 sealed interface ExportEvent {
 
-&#x20;   data class Progress(val fraction: Float, val etaMs: Long?) : ExportEvent
+    data class Progress(val fraction: Float, val etaMs: Long?) : ExportEvent
 
-&#x20;   data object Completed : ExportEvent
+    data object Completed : ExportEvent
 
-&#x20;   data class Failed(val code: ExportErrorCode, val message: String) : ExportEvent
+    data class Failed(val code: ExportErrorCode, val message: String) : ExportEvent
 
-&#x20;   data object Cancelled : ExportEvent
+    data object Cancelled : ExportEvent
 
 }
 
@@ -848,43 +848,43 @@ Example repository layout:
 
 android-video-editor/
 
-&#x20; app/
+  app/
 
-&#x20;   src/main/
+    src/main/
 
-&#x20;     AndroidManifest.xml
+      AndroidManifest.xml
 
-&#x20;     kotlin/
+      kotlin/
 
-&#x20;       ui/
+        ui/
 
-&#x20;       editor/
+        editor/
 
-&#x20;       platform/
+        platform/
 
-&#x20; editor-core/
+  editor-core/
 
-&#x20;   src/main/kotlin/
+    src/main/kotlin/
 
-&#x20;     model/
+      model/
 
-&#x20;     timeline/
+      timeline/
 
-&#x20;     export/
+      export/
 
-&#x20; media-android/
+  media-android/
 
-&#x20;   src/main/
+    src/main/
 
-&#x20;     kotlin/
+      kotlin/
 
-&#x20;     jni/
+      jni/
 
-&#x20; gradle/libs.versions.toml
+  gradle/libs.versions.toml
 
-&#x20; settings.gradle.kts
+  settings.gradle.kts
 
-&#x20; build.gradle.kts
+  build.gradle.kts
 
 ```
 

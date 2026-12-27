@@ -29,11 +29,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
@@ -133,7 +131,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @UnstableApi
 @Composable
 private fun EditorScreen(
@@ -272,7 +269,7 @@ private fun EditorScreen(
                     expanded = isResolutionMenuExpanded,
                     onDismissRequest = { isResolutionMenuExpanded = false }
                 ) {
-                    ExportResolution.values().forEach { resolution ->
+                    ExportResolution.entries.forEach { resolution ->
                         DropdownMenuItem(
                             text = { Text(resolution.label) },
                             onClick = {
@@ -297,7 +294,7 @@ private fun EditorScreen(
                     expanded = isCompressionMenuExpanded,
                     onDismissRequest = { isCompressionMenuExpanded = false }
                 ) {
-                    ExportCompression.values().forEach { compression ->
+                    ExportCompression.entries.forEach { compression ->
                         DropdownMenuItem(
                             text = { Text(compression.label) },
                             onClick = {

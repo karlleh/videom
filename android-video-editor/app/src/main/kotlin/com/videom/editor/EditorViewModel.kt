@@ -630,10 +630,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun restoreExportSettings() {
         val resolution = preferences.getString(EXPORT_RESOLUTION_KEY, null)
-            ?.let { saved -> ExportResolution.values().firstOrNull { it.name == saved } }
+            ?.let { saved -> ExportResolution.entries.firstOrNull { it.name == saved } }
             ?: ExportResolution.FULL_HD
         val compression = preferences.getString(EXPORT_COMPRESSION_KEY, null)
-            ?.let { saved -> ExportCompression.values().firstOrNull { it.name == saved } }
+            ?.let { saved -> ExportCompression.entries.firstOrNull { it.name == saved } }
             ?: ExportCompression.BALANCED
         _state.value = _state.value.copy(exportResolution = resolution, exportCompression = compression)
     }
